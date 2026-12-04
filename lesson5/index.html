@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafafa">
+<title>Lesson 5 - What's Next?</title>
+<style>
+:root{--bg:#fafafa;--surface:#fff;--ink:#25252b;--sub:#60616b;--muted:#82838d;--line:#e9e9ec;--soft:#f7f7f8;--accent:#755e72;--accent-light:#f3edf2;--good:#257a54;--bad:#be4c50;--shadow:0 7px 30px #17101808}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.69}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ab88a7;outline-offset:3px}button:disabled{opacity:.48;cursor:default}a{color:var(--accent)}#app{min-height:100vh;display:flex}
+.rail{position:sticky;top:0;height:100vh;width:260px;flex:0 0 260px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}.brand{display:flex;gap:12px;align-items:center;padding:25px 19px 19px}.brand-mark{width:48px;height:48px;border-radius:13px;background:#28252b;color:#fff;display:grid;place-items:center;font-weight:850;letter-spacing:-1px;font-size:20px}.brand-mark span{color:#dba7c2}.brand-title{font-weight:850;font-size:14px;line-height:1.3;letter-spacing:.3px}.brand-sub{font-size:12px;letter-spacing:1.1px;color:var(--muted);margin-top:4px}.rail-rule{height:1px;background:var(--line);margin:0 19px 12px}.nav-list{padding:0 9px 14px;overflow:auto;flex:1}.nav-section{padding:15px 12px 7px;font-size:11px;color:#a58a9b;letter-spacing:1.3px;font-weight:800;text-transform:uppercase}.nav-link{width:100%;display:flex;align-items:center;gap:10px;padding:10px 11px;border:0;border-radius:10px;background:transparent;text-align:left;color:#65636c;font-size:14px;line-height:1.34}.nav-link:hover{background:#f6f4f5}.nav-link.active{background:var(--accent-light);color:#302634;font-weight:750}.nav-link.done .nav-no{background:#e7f1eb;color:var(--good)}.nav-no{min-width:30px;height:30px;border-radius:8px;background:#f1f0f2;color:#91909a;display:grid;place-items:center;font-weight:800;font-size:12px}.nav-link.active .nav-no{background:var(--accent);color:white}.nav-title{flex:1}.rail-foot{border-top:1px solid var(--line);padding:15px 21px;font-size:12px;color:var(--muted)}.rail-meter{height:7px;border-radius:10px;background:#eeeef0;margin-top:9px;overflow:hidden}.rail-meter div{height:100%;background:#8a7087;transition:width .2s}
+.main{flex:1;min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 40px;gap:12px}.top-kicker{font-size:12px;color:var(--muted);letter-spacing:1px;font-weight:800}.top-actions{display:flex;align-items:center;gap:10px}.save-pill{font-size:12px;color:var(--good);white-space:nowrap}.ghost-btn{border:1px solid #e5e3e6;border-radius:9px;background:#fff;padding:10px 13px;color:#55545d;font-size:13px;font-weight:700}.ghost-btn:hover{background:#f8f6f8}.mobile-menu{display:none}.reading{max-width:1090px;margin:auto;padding:37px 42px 40px}.kicker{color:#9a6f8a;font-size:13px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.page-title{font-size:clamp(32px,4vw,45px);line-height:1.15;letter-spacing:-1.4px;font-weight:850;margin:10px 0 14px}.page-desc{font-size:17px;color:var(--sub);margin:0 0 23px}.progress-outer{height:5px;background:#eae8ec;overflow:hidden;border-radius:100px;margin:0 0 24px}.progress-inner{height:100%;background:#8d7289;transition:width .25s}.surface{background:var(--surface);border:1px solid #ebebee;border-radius:18px;padding:31px 35px;box-shadow:var(--shadow)}.section{margin:0 0 27px}.section:last-child{margin-bottom:0}.section-kicker{text-transform:uppercase;letter-spacing:1.2px;color:#99758b;font-weight:850;font-size:14px;margin:0 0 10px}.section h2{font-size:25px;line-height:1.3;letter-spacing:-.45px;margin:0 0 12px}.section h3{font-size:21px;margin:0 0 12px}.section p{margin:9px 0 14px}.muted{color:var(--sub)}.small{font-size:15px}.micro{font-size:13px;color:var(--muted)}.lead{font-size:19px;font-weight:650;color:#3c3b44}.line{border:0;border-top:1px solid var(--line);margin:23px 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{padding:19px;border:1px solid var(--line);border-radius:13px;background:#fff}.card.tint{background:#fbf9fb}.card h3{font-size:19px;margin:2px 0 7px}.card p{margin:5px 0;font-size:17px}.soft{background:#f8f7f9;border:1px solid #ece9ee;border-radius:12px;padding:17px 19px;margin:13px 0}.soft p{margin:5px 0}.chip{display:inline-block;border-radius:999px;padding:5px 12px;background:#f1ebf0;color:#77566c;font-weight:800;font-size:13px;letter-spacing:.3px}.bignum{font-size:35px;font-weight:850;line-height:1.1}.hero{border-radius:16px;background:linear-gradient(128deg,#302933 0%,#615068 51%,#ad7896 100%);padding:31px;color:#fff;min-height:204px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center}.hero::after{content:'S  A  B  C  F';position:absolute;right:-8px;bottom:-54px;transform:rotate(-13deg);font-size:100px;font-weight:900;letter-spacing:-9px;color:#fff1;white-space:nowrap;pointer-events:none}.hero h2{font-size:33px;max-width:530px;margin:0 0 8px;line-height:1.15;letter-spacing:-1px;position:relative;z-index:1}.hero p{font-size:17px;color:#f5e8f1;max-width:580px;margin:0;position:relative;z-index:1}.info-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.info-row span{font-size:13px;background:#ffffff24;border:1px solid #ffffff34;border-radius:100px;padding:4px 12px}
+.quiz{border:1px solid #ebe9ed;background:#fafafb;padding:16px 18px;border-radius:12px;margin:11px 0}.quiz .qprompt{font-size:17px;font-weight:650;margin:0 0 11px}.answers{display:grid;gap:8px}.answer-option{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid #e5e3e7;padding:11px 14px;border-radius:9px;font-size:16px;line-height:1.45;cursor:pointer}.answer-option:has(input:checked){border-color:#ac90a6;background:#f3edf3}.answer-option input{accent-color:#86627f;margin-top:5px;transform:scale(1.16)}.answer-option.is-right{border-color:#67ae8a;background:#eff8f2}.answer-option.is-wrong{border-color:#d88787;background:#fff0f0}.gap-line{margin:10px 0;padding:13px 16px;border:1px solid #ededf0;border-radius:10px;background:#fafafb;font-size:17px;line-height:2.2}.gap-line input{display:inline-block;vertical-align:middle;width:min(230px,45%);height:42px;border:1px solid #d7d3d8;padding:7px 10px;margin:0 5px;background:#fff;border-radius:8px;font-size:17px}.inline-choice{display:inline-block;vertical-align:baseline;max-width:min(260px,95%);min-width:128px;border:1px solid #dbd7dc;background:white;border-radius:8px;padding:6px 9px;height:42px;font-size:16px;margin:2px 4px;color:#28262b}.inline-choice.is-right,.gap-line input.is-right{border-color:#64a981;background:#ecf8f0}.inline-choice.is-wrong,.gap-line input.is-wrong{border-color:#d18a8a;background:#fff1f1}.feedback{font-size:14px;font-weight:650;min-height:19px;margin-top:6px}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}.checkbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:17px 0 2px}.check-btn{border:0;border-radius:10px;background:#302b33;color:#fff;font-size:15px;font-weight:750;padding:12px 19px}.check-btn:hover{background:#534354}.answer-key{font-size:14px;color:var(--good);border-left:3px solid #8ac3a3;padding:7px 12px;background:#f2faf5;margin-top:8px}.free-input{width:100%;border:1px solid #dbd9de;border-radius:10px;min-height:115px;resize:vertical;padding:13px 14px;background:#fff;font-size:17px;line-height:1.65}.free-small{min-height:80px}.free-label{display:block;font-size:17px;font-weight:650;margin:12px 0 8px}.table-wrap{overflow-x:auto;margin:14px 0}.table{border-collapse:collapse;width:100%;font-size:16px}.table th,.table td{border-bottom:1px solid #eceaee;padding:11px 13px;text-align:left;vertical-align:top}.table th{background:#f8f7f8;color:#77727a;font-size:14px;text-transform:uppercase;letter-spacing:.5px}.article{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.article-header{background:#f6f3f6;padding:27px 29px;border-bottom:1px solid var(--line)}.article-header .eyebrow{font-size:12px;letter-spacing:1.2px;color:#96778f;font-weight:800}.article-header h2{font:700 31px/1.16 Georgia,"Times New Roman",serif;margin:8px 0}.article-header p{font-size:15px;color:var(--sub);margin:0}.article-body{padding:27px 29px;font-size:18px;line-height:1.93}.article-body p{margin:0 0 19px}.article-body h3{font-size:15px;color:#90637e;letter-spacing:1.1px;margin:19px 0 8px;font-family:Inter,sans-serif}.article-body h3:first-child{margin-top:0}.article-body p:last-child{margin-bottom:0}.vocab-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:10px 1px;font-size:16px}.vocab-row:last-child{border:0}.vocab-number{color:#b38aa5;font-size:13px;font-weight:850;width:27px}.vocab-term{font-weight:750;flex:1}.vocab-trans{color:var(--sub);flex:1}.videowrap{aspect-ratio:16/9;background:#1e1e23;border-radius:13px;overflow:hidden;margin:16px 0 9px}.videowrap iframe{width:100%;height:100%;border:0}.video-link{display:inline-block;padding:10px 14px;border-radius:9px;text-decoration:none;border:1px solid #dcd6df;font-size:15px;font-weight:750;margin:6px 0 9px}.twocol-prompt{display:grid;grid-template-columns:1fr 1fr;gap:12px}.speech-bubble{border:1px solid #ece8ed;border-radius:12px;padding:15px 17px;margin:10px 0;background:#fff}.speaker{color:#886881;font-size:13px;font-weight:850;letter-spacing:.7px;margin-bottom:6px}.speech-bubble p{margin:0;font-size:17px}.rule{background:#f9f8fa;border:1px solid #eeebef;border-radius:14px;padding:21px 22px;margin:15px 0}.rule-head{display:flex;gap:11px;align-items:center;margin-bottom:10px}.rule-index{background:#665369;color:#fff;font-size:14px;font-weight:850;border-radius:9px;padding:7px 11px}.rule h3{margin:0;font-size:21px}.rule p{margin:7px 0}.rule-example{background:#fff;padding:12px 14px;border:1px solid #ece6ed;border-radius:9px;margin:9px 0;font-size:17px}.tiny-list{margin:7px 0 15px;padding-left:23px}.tiny-list li{margin:6px 0}.cloze{font-size:18px;line-height:2.65}.cloze p{margin:0 0 17px}.tier-editor{margin:15px 0}.tier-row{display:grid;grid-template-columns:85px minmax(0,1fr);min-height:72px;margin:5px 0;gap:5px}.tier-label{border-radius:9px 0 0 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#28252d;font-weight:900;font-size:24px}.tier-label small{font-size:11px;font-weight:700;letter-spacing:.3px}.tier-content{border:1px solid #e9e7ea;border-radius:0 9px 9px 0;background:#faf9fa;padding:9px;display:flex;flex-wrap:wrap;align-items:center;gap:7px}.rank-chip{border:1px solid #d9d5db;background:white;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:650}.rank-chip button{border:0;background:transparent;color:#bd5b68;font-size:16px;margin-left:7px;padding:0}.rank-inputs{display:flex;gap:8px;margin-top:14px}.rank-inputs input{flex:1;min-width:0;border:1px solid #d7d2d8;padding:10px 12px;border-radius:9px}.rank-inputs select{border:1px solid #d7d2d8;border-radius:9px;padding:10px}.rank-inputs button{border:0;background:#302b33;color:white;border-radius:9px;padding:10px 14px;font-weight:750}.homework-card{border:1px solid var(--line);border-radius:12px;padding:17px 18px;margin:11px 0}.homework-card strong{font-size:18px}.footer-nav{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-top:23px}.nav-button{border:1px solid #dedbe0;background:#fff;border-radius:11px;padding:13px 18px;color:#332e35;font-size:15px;font-weight:750}.nav-button.primary{background:#2d2930;color:#fff;border-color:#2d2930}.nav-button:hover:not(:disabled){filter:brightness(.96)}.count{font-size:14px;color:var(--muted)}.hidden{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#18141aab;display:grid;place-items:center;padding:20px;z-index:100}.modal{width:min(450px,100%);border-radius:18px;background:#fff;padding:26px}.modal h2{font-size:25px;margin:0 0 8px}.modal p{font-size:16px;color:var(--sub)}.modal-actions{display:flex;gap:9px;justify-content:flex-end}.teacher-note{color:#605966;background:#f8f6f8;border:1px solid #ece5ea;border-radius:11px;padding:14px 16px;font-size:15px}
+@media(max-width:1100px){.rail{width:225px;flex-basis:225px}.reading{padding:27px 26px}.surface{padding:26px}.topbar{padding:0 25px}}@media(max-width:760px){.rail{position:fixed;left:0;transform:translateX(-106%);transition:transform .2s ease;width:290px;max-width:85vw;box-shadow:14px 0 35px #0001}.rail.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.topbar{height:62px;padding:0 15px}.save-pill{display:none}.reading{padding:22px 13px 30px}.surface{padding:20px 17px}.page-title{font-size:32px}.grid3,.grid2,.twocol-prompt{grid-template-columns:1fr}.article-body{padding:20px;font-size:17px}.article-header{padding:21px}.article-header h2{font-size:27px}.tier-row{grid-template-columns:65px minmax(0,1fr)}.rule{padding:17px}.rank-inputs{flex-wrap:wrap}.rank-inputs input{flex-basis:100%}.vocab-row{flex-wrap:wrap}.vocab-trans{flex-basis:100%;padding-left:39px}.footer-nav{gap:5px}.nav-button{padding:11px 12px;font-size:14px}.top-kicker{font-size:11px}}
+@media(max-width:440px){.answer-option{font-size:15px}.gap-line{font-size:16px}.gap-line input{width:52%;font-size:16px}.inline-choice{font-size:15px}.hero{padding:23px}.hero h2{font-size:28px}.teacher-note{font-size:14px}.count{font-size:12px}}
+
+/* Student-only redesign based on the provided reference: no chrome, no teacher UI. */
+:root{--bg:#fafafa;--surface:#fff;--ink:#25252a;--sub:#65656e;--muted:#919198;--line:#ececef;--soft:#f8f8f9;--accent:#635464;--accent-light:#f1eef1;--shadow:none}
+body{font-size:18px;line-height:1.7;background:var(--bg)}
+.rail{width:236px;flex-basis:236px;background:#fff;border-right:1px solid #ededf0}
+.brand{margin:0;padding:24px 18px 25px;gap:10px}
+.brand-mark{width:38px;height:38px;min-width:38px;border-radius:10px;font-size:12px;letter-spacing:-1px;background:#26252b;position:relative}
+.brand-mark span{font-size:10px;position:absolute;right:-4px;bottom:-7px;letter-spacing:0}
+.brand-title{font-size:14px;letter-spacing:.15px;line-height:1.35;font-weight:850}
+.brand-sub,.rail-rule,.rail-foot,.nav-section,.top-kicker,.top-actions,.save-pill,.progress-outer,.kicker,.page-desc{display:none!important}
+.nav-list{padding:0 9px 20px}
+.nav-link{font-size:15px;line-height:1.38;padding:11px 12px;gap:10px;margin:0 1px 3px;width:calc(100% - 2px);border-radius:9px;color:#606068}
+.nav-link.active{background:#f0ecf0;color:#29252b;font-weight:750}
+.nav-link:hover{background:#f5f3f5}
+.nav-no{min-width:29px;width:29px;height:29px;border-radius:8px;background:#f0eff1;color:#89878e;font-size:12px}
+.nav-link.active .nav-no{background:#69586a;color:#fff}
+.topbar{height:22px;background:#fff;border-bottom:1px solid #f1f1f2;padding:0 22px}
+.reading{max-width:1015px;padding:27px 37px 48px}
+.page-title{font-size:clamp(30px,3.4vw,40px);line-height:1.18;letter-spacing:-1.25px;margin:0 0 24px;font-weight:820}
+.surface{background:#fff;border:1px solid #ededf0;box-shadow:none;border-radius:16px;padding:30px 33px}
+.section{margin:0 0 30px}
+.section-kicker{font-size:16px;color:#816679;letter-spacing:-.1px;text-transform:none;font-weight:800;margin:0 0 12px}
+.section h2{font-size:24px}.section h3{font-size:21px}
+.lead{font-size:19px;color:#4b4850}
+.card,.quiz,.soft,.speech-bubble,.rule,.gap-line,.homework-card{border-color:#ececef;background:#fafafb;box-shadow:none}
+.quiz{padding:15px 17px}
+.quiz .qprompt{font-size:18px}
+.answer-option{font-size:17px;padding:12px 14px}
+.gap-line{font-size:18px;line-height:2.35}
+.gap-line input,.inline-choice{font-size:17px;height:44px}
+.free-label{font-size:17px}.free-input{font-size:18px}
+.table{font-size:17px}.table th{font-size:14px}
+.article-body{font-size:19px;line-height:1.88}
+.article-header{background:#faf9fa}
+.article-header h2{font-size:31px}
+.vocab-row{font-size:17px}
+.rule{background:#f9f9fa}.rule h3{font-size:21px}.rule-example{font-size:18px}
+.check-btn,.nav-button{font-size:16px}
+.check-btn,.nav-button.primary{background:#2a292f;color:#fff;border-color:#2a292f}
+.teacher-note,.answer-key,.hero,.info-row,.bignum{display:none!important}
+.footer-nav{margin-top:23px}
+@media(max-width:1100px){.rail{width:215px;flex-basis:215px}.reading{padding:24px 25px 40px}.surface{padding:24px}}
+@media(max-width:760px){.rail{width:285px;max-width:85vw}.topbar{height:58px;padding:0 16px;justify-content:flex-start}.mobile-menu{display:inline-flex;border:none;background:transparent;padding:8px 9px;font-size:15px}.reading{padding:23px 14px 38px}.surface{padding:18px 16px}.page-title{font-size:30px;margin-bottom:18px}.nav-link{font-size:16px}.article-body{font-size:18px;padding:20px}.section-kicker{font-size:16px}}
+@media(max-width:440px){.page-title{font-size:29px}.surface{padding:16px 13px}.article-header{padding:20px}.article-header h2{font-size:26px}.gap-line input{width:49%}.rank-inputs input{flex-basis:100%}.answer-option{font-size:16px}}
+</style>
+<style>
+/* Lesson 5: same interface, slightly larger type */
+body{font-size:19px}
+.nav-link{font-size:16px}
+.page-title{font-size:clamp(32px,3.5vw,42px)}
+.section-kicker{font-size:17px}
+.lead{font-size:20px}
+.quiz .qprompt{font-size:19px}
+.answer-option{font-size:18px;line-height:1.5}
+.card p,.speech-bubble p{font-size:18px}
+.gap-line{font-size:19px}
+.gap-line input,.inline-choice{font-size:18px}
+.free-label{font-size:18px}.free-input{font-size:19px}
+.table{font-size:18px}.table th{font-size:15px}
+.article-body{font-size:20px;line-height:1.9}
+.rule p,.rule-example{font-size:18px}
+.small{font-size:16px}.micro{font-size:14px}
+.visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0 22px}
+.visual-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.visual-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.visual-card{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#fff}
+.visual-card img{width:100%;height:155px;object-fit:cover;display:block;background:#f1f1f2}
+.visual-card.compact img{height:135px}
+.visual-caption{padding:12px 13px;font-size:16px;line-height:1.35}
+.visual-caption b{display:block;font-size:17px}
+.visual-caption span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.discussion-box{border-left:3px solid #9a7f96;background:#faf8fa;padding:14px 17px;margin:13px 0;border-radius:0 11px 11px 0}
+.discussion-box p{margin:7px 0;font-size:18px}
+.question-stack{background:#fafafb;border:1px solid #ececef;border-radius:12px;padding:15px 18px;margin:12px 0}
+.question-stack p{margin:8px 0;font-size:18px}
+.video-poster{border-radius:13px;overflow:hidden;margin:13px 0 17px;background:#eee}
+.video-poster img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.wrongline{border-color:#efd7d7;background:#fff9f9}
+.final-grid .soft{min-height:126px}
+.table .free-label{display:none}.table .free-input{min-height:58px;padding:9px 10px;margin:0}
+@media(max-width:900px){.visual-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body{font-size:18px}.visual-grid,.visual-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-card img{height:145px}.answer-option{font-size:17px}.article-body{font-size:19px}.discussion-box p,.question-stack p{font-size:17px}}
+@media(max-width:440px){.visual-grid,.visual-grid.three,.visual-grid.four{grid-template-columns:1fr 1fr}.visual-card img,.visual-card.compact img{height:120px}.visual-caption{padding:9px;font-size:14px}.visual-caption b{font-size:15px}.visual-caption span{font-size:12px}}
+.forecast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0}.forecast-card{border:1px solid var(--line);border-radius:13px;background:#fafafb;padding:17px}.forecast-card h3{font-size:19px;margin:0 0 7px}.forecast-card p{font-size:17px;margin:6px 0}.signal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.signal span{font-size:13px;font-weight:750;background:#f1eef1;color:#6c596b;border-radius:999px;padding:5px 9px}.cycle{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:17px 0}.cycle-step{border:1px solid var(--line);background:#fafafb;border-radius:10px;padding:12px 8px;text-align:center;font-size:14px;font-weight:800;line-height:1.3}.evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0}.evidence-card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}.evidence-card img{width:100%;height:165px;object-fit:cover;display:block}.evidence-card .copy{padding:13px 15px}.evidence-card .copy b{font-size:18px}.evidence-card .copy p{font-size:16px;margin:5px 0 0}.prediction-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.prediction-board .soft{min-height:150px}.video-note{font-size:15px;color:var(--muted);margin-top:8px}.phrase{font-weight:800;color:#5f4a5d}@media(max-width:800px){.cycle{grid-template-columns:repeat(4,minmax(0,1fr))}.forecast-grid,.evidence-grid,.prediction-board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"><aside class="rail" id="rail"><div class="brand"><div class="brand-mark">NG<span>✳</span></div><div><div class="brand-title">WHAT'S NEXT?</div></div></div><nav class="nav-list" id="nav"></nav></aside><main class="main"><header class="topbar"><div><button id="menu" class="ghost-btn mobile-menu" aria-label="Open menu">☰</button> </div></header><div class="reading"><div id="pageIntro"></div><article id="content"></article><div class="footer-nav"><button id="prev" class="nav-button">← Back</button><span class="count" id="counter"></span><button id="next" class="nav-button primary">Next page →</button></div></div></main></div>
+<script>
+'use strict';
+const STORAGE='new-general-masha-lesson-5-whats-next-v1';
+const empty=()=>({answers:{},visited:{},checked:{},tierItems:[],page:0,finished:false});
+let state=empty();try{state={...state,...JSON.parse(localStorage.getItem(STORAGE)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().trim().replace(/[“”‘’]/g,"'").replace(/[^a-z0-9' -]/g,' ').replace(/\s+/g,' ');
+const keys={};const pages=[];let page=state.page||0;
+function add(title,kind,mins,html,group){pages.push({title,kind,mins,html,group})}
+function section(title,html){return `<section class="section"><div class="section-kicker">${title}</div>${html}</section>`}
+function prompt(txt){return `<p class="lead">${txt}</p>`}
+function note(txt){return ''}
+function open(id,label,placeholder='Write your answer...',rows=2){let v=state.answers[id]||'';return `<label class="free-label" for="${id}">${label}</label><textarea class="free-input ${rows===1?'free-small':''}" rows="${rows}" id="${id}" data-input="${id}" placeholder="${esc(placeholder)}">${esc(v)}</textarea>`}
+function radio(id,q,opts,correct,explanation=''){keys[id]={type:'radio',correct,explanation};return `<div class="quiz" data-quiz="${id}"><p class="qprompt">${q}</p><div class="answers">${opts.map((o,i)=>`<label class="answer-option"><input type="radio" name="${id}" value="${i}" data-radio="${id}" ${String(state.answers[id])===String(i)?'checked':''}><span>${o}</span></label>`).join('')}</div><div class="feedback" data-feedback="${id}"></div></div>`}
+function gap(id,before,after,ans){keys[id]={type:'gap',correct:ans};const value=state.answers[id]||'';return `<div class="gap-line" data-quiz="${id}">${before} <input type="text" aria-label="Complete the sentence" data-input="${id}" value="${esc(value)}" autocomplete="off" placeholder="..."> ${after}<div class="feedback" data-feedback="${id}"></div></div>`}
+function choice(id,opts,correct){keys[id]={type:'choice',correct};let value=state.answers[id]??'';return `<select aria-label="Choose the correct form" data-choice="${id}" class="inline-choice" data-quiz="${id}"><option value="">Choose...</option>${opts.map((o,i)=>`<option value="${i}" ${String(value)===String(i)?'selected':''}>${esc(o)}</option>`).join('')}</select>`}
+function checkbar(label='Check answers'){return `<div class="checkbar"><span class="feedback" data-page-result></span><button type="button" class="check-btn" data-checkpage>${label}</button></div>`}
+function qsection(title,body){return section(title,body+checkbar())}
+function ruleTitle(n,title){return `<div class="rule-head"><span class="rule-index">RULE ${n}</span><h3>${title}</h3></div>`}
+const vocab=[['top-tier','первоклассный'],['overrated','переоценённый'],['underrated','недооценённый'],['iconic','культовый, легендарный'],['mid','посредственный (сленг)'],['live up to the hype','оправдать ажиотаж / ожидания'],['fall flat','не произвести ожидаемого впечатления'],['a letdown','разочарование'],['stand out','выделяться'],['have a soft spot for','питать слабость к'],['a guilty pleasure','любимое занятие, в котором немного неловко признаться'],['hit-or-miss','непредсказуемый по качеству'],['be worth it','стоить того'],['be on another level','быть на совершенно другом уровне']];
+// ───────────────────────────────── PAGES ─────────────────────────────────
+add('Trend Radar','Visual warm-up',4,
+section('Look at the signals',prompt('What is getting bigger, already everywhere, or on its way out?')+`
+<div class="visual-grid four">
+ <div class="visual-card compact"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=850&q=82" alt="2010s fashion revival"><div class="visual-caption"><b>2010s revival</b><span>old silhouettes · nostalgia · celebrity styling</span></div></div>
+ <div class="visual-card compact"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=850&q=82" alt="Wired headphones"><div class="visual-caption"><b>Wired headphones</b><span>retro · visible accessory · low-tech look</span></div></div>
+ <div class="visual-card compact"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=850&q=82" alt="Celebrity beauty launch"><div class="visual-caption"><b>Celebrity beauty</b><span>launches · hype · crowded market</span></div></div>
+ <div class="visual-card compact"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=850&q=82" alt="Strange fashion shoes"><div class="visual-caption"><b>Ugly-on-purpose fashion</b><span>ironic · polarising · impossible to ignore</span></div></div>
+ <div class="visual-card compact"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=850&q=82" alt="Minimal beauty"><div class="visual-caption"><b>Ultra-minimal beauty</b><span>clean · quiet · less visible product</span></div></div>
+ <div class="visual-card compact"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=850&q=82" alt="Old digital camera"><div class="visual-caption"><b>Old digital cameras</b><span>flash · imperfect photos · resale prices</span></div></div>
+ <div class="visual-card compact"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=850&q=82" alt="Fashion event"><div class="visual-caption"><b>Micro-aesthetics</b><span>one look · one month · next one immediately</span></div></div>
+ <div class="visual-card compact"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=850&q=82" alt="Nostalgic films"><div class="visual-caption"><b>Old films returning</b><span>edits · memes · younger audiences</span></div></div>
+</div>`)+
+section('Your forecast',
+radio('rad1','Which one is most likely to become bigger over the next year?',['Old digital cameras','Celebrity beauty brands','Micro-aesthetics','Wired headphones'],null)+
+radio('rad2','Which one feels closest to being on its way out?',['2010s nostalgia','Celebrity beauty brands','Old films returning','Ugly-on-purpose fashion'],null)+
+`<div class="discussion-box"><p>Which of these has <b>already popped up on your feed</b> a few times?</p><p>Which one would you probably <b>scroll past</b> immediately?</p><p>Can something become uncool simply because too many people get into it?</p></div>`),'Warm-up');
+
+add('Masha, Trend Forecaster','Speaking & analysis',4,
+section('Read the signals',prompt('Decide what each trend looks like right now. Explain what evidence matters most.')+`
+<div class="forecast-grid">
+ <div class="forecast-card"><h3>01 · The Bella Effect</h3><p>A strange shoe appears on a major model and three large creators within one week.</p><div class="signal"><span>searches +38%</span><span>saves rising</span><span>still niche</span></div></div>
+ <div class="forecast-card"><h3>02 · Old Song, New Life</h3><p>A five-year-old Tame Impala track suddenly appears in thousands of edits.</p><div class="signal"><span>audio uses +220%</span><span>new listeners</span><span>no brand use yet</span></div></div>
+ <div class="forecast-card"><h3>03 · Clean Girl Fatigue?</h3><p>A beauty aesthetic has been everywhere for months, but creators are posting it less often.</p><div class="signal"><span>views still high</span><span>growth slowing</span><span>comments: “again?”</span></div></div>
+ <div class="forecast-card"><h3>04 · Franchise Revival</h3><p>An older film suddenly has millions of edits and younger viewers are discovering it for the first time.</p><div class="signal"><span>streaming up</span><span>memes rising</span><span>nostalgia</span></div></div>
+</div>`)+
+section('Choose a status',
+radio('fc1','01 · The Bella Effect',['Already too late','Potential big trend','Long-term classic','Flash trend only'],null)+
+radio('fc2','02 · Old Song, New Life',['Long-term classic','Flash trend only','Potential big trend','Already too late'],null)+
+radio('fc3','03 · Clean Girl Fatigue?',['Potential big trend','Already too late','Long-term classic','Still growing'],null)+
+radio('fc4','04 · Franchise Revival',['Flash trend only','Long-term classic','Already too late','Potential big trend'],null)+
+`<div class="discussion-box"><p>Does an influencer create demand, or just speed up something that was going to happen anyway?</p><p>Why do people keep returning to old aesthetics, songs and films?</p><p>What evidence would make you change one of your predictions?</p></div>`),'Speaking');
+
+add('Zendaya · Life in Looks','Video',4,
+section('Watch · 00:37–04:27',`<div class="videowrap"><iframe src="https://www.youtube-nocookie.com/embed/x-ccfWcbht4?start=37&end=267&rel=0" title="Zendaya Life in Looks - Vogue" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="video-link" href="https://www.youtube.com/watch?v=x-ccfWcbht4&t=37s" target="_blank" rel="noopener noreferrer">↗ Open the clip on YouTube</a><p class="video-note">Watch once without pausing. Focus on Zendaya’s opinions about her older looks, not every detail.</p>`),'Video');
+
+add('What Did Zendaya Actually Say?','Video comprehension',4,
+qsection('After watching',prompt('Choose the best answer. The questions follow the 00:37–04:27 section.')+
+radio('z1','1. Why does Zendaya still mention the oversized hat look?',['She wore it at her first Met Gala.','Law Roach recently sold the hat.','People still make memes about it.','Vogue asked her to recreate it.'],2)+
+radio('z2','2. What does she think about that controversial look now?',['She still thinks it was chic and would wear it again.','She likes the suit but regrets the hat.','She thinks it only worked because she was younger.','She would change almost everything about it.'],0)+
+radio('z3','3. Why was her first Oscars red carpet experience unusual?',['She arrived after the ceremony started.','She had forgotten who designed the dress.','She went without Law Roach.','She did not really have the right credentials and slipped onto the carpet.'],3)+
+radio('z4','4. What worried her at her first Met Gala?',['Whether people would like the dress.','How she would use her phone and contact someone afterwards.','Whether her heels would hurt.','Whether she would recognise the other guests.'],1)+
+radio('z5','5. What was the idea behind the Greatest Showman butterfly dress?',['To copy a costume from the film exactly.','To look as minimal as possible.','To be literal, dramatic and entertaining in the spirit of the film.','To recreate one of her Disney looks.'],2))+
+section('Talk about it',`<div class="discussion-box"><p>Which look or story from the clip stood out to you most?</p><p>Would you <b>stick by</b> an outfit that the internet had turned into a meme?</p><p>Do you think a controversial look can age better than a “safe” one?</p></div>`),'Video');
+
+add('Language from Zendaya','Video vocabulary',4,
+qsection('Match the meaning',prompt('These expressions come from the clip. Choose the closest meaning.')+
+radio('zv1','1. <b>stick by something</b>',['keep supporting a decision or opinion','copy a look exactly','avoid talking about it','change your mind later'],0)+
+radio('zv2','2. <b>bring something out of the archives</b>',['make it more expensive','use an older stored item again','post it online for the first time','design a new version from scratch'],1)+
+radio('zv3','3. <b>fitting for that moment</b>',['too trendy for the event','unexpectedly uncomfortable','especially suitable for that situation','popular only because of social media'],2)+
+radio('zv4','4. <b>an all-time favourite</b>',['something you only liked recently','something you consider one of your favourites ever','something that is currently trending','something you liked as a child but not now'],1))+
+section('Use the ideas',`<div class="discussion-box"><p>What fashion item should someone <b>bring out of the archives</b>?</p><p>Which celebrity seems able to <b>stay relevant</b> without copying every trend?</p><p>Is there an old look, film or song you still <b>stick by</b> even if other people think it is overrated?</p></div>`),'Video');
+
+add('Will It Come Back?','Core vocabulary',4,
+qsection('Six trend expressions',prompt('Choose the situation that best matches each expression.')+
+radio('tv1','1. <b>blow up</b>',['become extremely popular very quickly','be forgotten after one week','return after years away','stay successful for a long time'],0)+
+radio('tv2','2. <b>make a comeback</b>',['become more expensive','start losing attention','return to popularity after being less popular','become popular for the first time'],2)+
+radio('tv3','3. <b>be here to stay</b>',['probably remain important for a long time','be popular for one weekend','already be old-fashioned','be impossible to predict'],0)+
+radio('tv4','4. <b>be on its way out</b>',['about to launch','clearly becoming less popular','coming back from the past','growing faster than expected'],1)+
+radio('tv5','5. <b>stay relevant</b>',['continue to matter as things change','avoid all trends','become controversial online','remain exactly the same'],0)+
+radio('tv6','6. <b>the next big thing</b>',['something people have already forgotten','something expected to become very successful or popular','an old trend returning','a trend that only works online'],1))+
+qsection('Apply it',
+radio('tva1','A five-year-old song suddenly appears in 500,000 TikToks. It has started to ______.',['stay relevant','be on its way out','blow up','be here to stay'],2)+
+radio('tva2','A brand constantly changes campaigns so younger audiences still care. It is trying to ______.',['stay relevant','make a comeback','be the next big thing','blow up'],0)+
+radio('tva3','Nobody posted this aesthetic six months ago, but now it is disappearing from feeds again. It looks like it is ______.',['here to stay','the next big thing','making a comeback','on its way out'],3)),'Vocabulary');
+
+add('The Trend Cycle','Speaking',3,
+section('Where is each one now?',`<div class="cycle"><div class="cycle-step">NICHE</div><div class="cycle-step">TAKES OFF</div><div class="cycle-step">EVERYWHERE</div><div class="cycle-step">PEAK HYPE</div><div class="cycle-step">OVEREXPOSURE</div><div class="cycle-step">FALLS OFF</div><div class="cycle-step">COMEBACK?</div></div>`+
+prompt('Place real examples somewhere on the cycle: Twilight, digital cameras, one TikTok sound, celebrity beauty brands, and one fashion aesthetic of your choice.'))+
+section('Discuss',`<div class="discussion-box"><p>At what stage does a trend become annoying?</p><p>Have you ever stopped liking something because everyone else <b>got into it</b>?</p><p>Is discovering something “early” actually important, or is that just another form of hype?</p></div>`+
+open('cycle-notes','Optional notes','Twilight → ...\nDigital cameras → ...',2)),'Speaking');
+
+add('Future Language Detective','Grammar noticing',3,
+qsection('What does the speaker mean?',prompt('Match each sentence to its job.')+
+radio('fd1','“I think this trend <b>will disappear</b> quickly.”',['A fixed arrangement','A prediction / opinion','A prediction based on visible evidence','A finished past event'],1)+
+radio('fd2','“Look at how many creators are using it. It’s <b>going to blow up</b>.”',['A prediction based on evidence','A regular habit','A fixed arrangement','A life experience'],0)+
+radio('fd3','“We’re <b>shooting the campaign on Friday</b>.”',['A prediction','An intention with no plan','An arrangement that is already organised','Something happening at this exact second'],2)+
+radio('fd4','“I’m <b>going to try</b> that trend this weekend.”',['A personal intention','A finished arrangement with another person','A past habit','A prediction with no evidence'],0)),'Grammar');
+
+add('Will, Going to, Present Continuous','Grammar',5,
+section('Three useful future forms',`<div class="rule">${ruleTitle(1,'will · prediction / opinion')}<p>Use <b>will</b> when you are mainly giving your opinion about the future.</p><div class="rule-example">“I think this aesthetic <b>will disappear</b>.”<br>“People <b>will probably get tired of</b> it.”</div><p>Common signals: <b>I think, probably, definitely, I’m sure</b>.</p></div>
+<div class="rule">${ruleTitle(2,'be going to · evidence or intention')}<p>Use <b>be going to</b> when something in the present makes the future look likely, or when you already have an intention.</p><div class="rule-example">“It’s selling out everywhere. It’s <b>going to get bigger</b>.”<br>“I’m <b>going to try</b> that trend.”</div></div>
+<div class="rule">${ruleTitle(3,'Present Continuous · arranged plan')}<p>Use the Present Continuous for a future arrangement that is already organised, often with a specific time, place or other person.</p><div class="rule-example">“I’m <b>meeting Kristina tomorrow</b>.”<br>“We’re <b>shooting the campaign on Friday</b>.”</div></div>`)+
+section('Compare',`<div class="table-wrap"><table class="table"><tr><th>Sentence</th><th>Why?</th></tr><tr><td>I think Zendaya <b>will wear</b> something dramatic.</td><td>opinion / prediction</td></tr><tr><td>Look at the theme. She’s <b>going to wear</b> something dramatic.</td><td>prediction based on evidence</td></tr><tr><td>She’s <b>wearing</b> custom Louis Vuitton to the premiere tonight.</td><td>arrangement already organised</td></tr></table></div><div class="soft"><b>Probability</b><p>definitely will → will probably → might → probably won’t → definitely won’t</p></div>`)+
+qsection('Quick check',
+radio('fq1','The studio is booked and the photographer is confirmed. “We ______ on Tuesday.”',['will shoot','are shooting','shoot','have shot'],1)+
+radio('fq2','There are already queues outside. “This launch ______ huge.”',['is going to be','was being','has been','is be'],0)),'Grammar');
+
+add('What’s Going to Happen?','Grammar in context',5,
+qsection('Choose carefully',prompt('New future forms, with older grammar and vocabulary quietly mixed in.')+
+radio('gp1','1. This aesthetic keeps <b>popping up on my feed</b>. I think it ______ much bigger soon.',['is getting','will get','got','has got'],1)+
+radio('gp2','2. Look at those numbers. The video ______ a million views before tomorrow.',['will probably got','is having','has been','is going to reach'],3)+
+radio('gp3','3. Masha and the team ______ the new campaign on Thursday. The studio is already booked.',['are shooting','will shoot probably','are going shoot','have shot'],0)+
+radio('gp4','4. I haven’t seen many people wearing this yet, but I think it ______ the next big thing.',['is being','was','will be','has been'],2)+
+radio('gp5','5. While I ______ through TikTok last night, I ______ three creators wearing exactly the same bag.',['scrolled / have seen','was scrolling / saw','have scrolled / saw','was scrolling / have seen'],1)+
+radio('gp6','6. We’ve ______ come across a few posts about it, but it hasn’t really taken off ______.',['yet / already','never / just','just / already','already / yet'],3)+
+radio('gp7','7. There are only ______ brands doing it now, so it still feels niche.',['much','a few','a little','any'],1)),'Grammar');
+
+add('Spot the Evidence','Visual grammar',4,
+section('Look at the evidence',`<div class="evidence-grid">
+ <div class="evidence-card"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=82" alt="One fashion influencer"><div class="copy"><b>A · One influencer</b><p>One major creator wears a strange accessory. Searches rise slightly.</p></div></div>
+ <div class="evidence-card"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=82" alt="Many creators wearing trend"><div class="copy"><b>B · Everyone copies it</b><p>Dozens of creators use the same item in one week.</p></div></div>
+ <div class="evidence-card"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=82" alt="Sold out shop"><div class="copy"><b>C · Sold out</b><p>Three stores sell out and resale prices double.</p></div></div>
+ <div class="evidence-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=82" alt="Falling trend chart"><div class="copy"><b>D · The graph falls</b><p>Searches and saves have dropped for eight weeks.</p></div></div>
+</div>`)+
+section('Say two different things',prompt('For each image, make one opinion with <b>will</b> and one evidence-based prediction with <b>going to</b>.')+
+`<div class="soft"><p><b>Opinion:</b> I think it will...</p><p><b>Evidence:</b> Based on this, it’s going to...</p></div>`+
+open('evidence','Write 2–4 predictions, or do them aloud.','A: I think... / It’s going to...\nB: ...',3)),'Grammar');
+
+add('The Trend Nobody Planned','Reading',5,
+section('Read',`<div class="article"><div class="article-header"><div class="eyebrow">CULTURE / SOCIAL MEDIA</div><h2>The Trend Nobody Planned</h2><p>Old cameras, new feeds, and a comeback nobody officially launched.</p></div><div class="article-body"><p>Last month, while Masha <b>was scrolling through</b> TikTok after work, she <b>came across</b> several videos featuring old compact digital cameras. She had <b>already seen a few</b> similar posts, but she had usually <b>scrolled past</b> them.</p><p>Then the same cameras started <b>popping up</b> in fashion content. A few influencers posted blurry flash photos, and suddenly people were asking where they could buy cameras from 2007. Some of the videos looked deliberately imperfect, which made them stand out next to polished smartphone content.</p><p>The trend hasn’t completely <b>blown up yet</b>, but second-hand prices have already increased. Some creators think digital cameras <b>will disappear again</b> once people get bored. Others think they are <b>here to stay</b> because younger users like the unpredictable colours, harsh flash and feeling that every photo is less controlled.</p><p>Brands are watching too. Two fashion companies are <b>launching campaigns next month</b> using early-digital-style photography. If more brands follow, the aesthetic is probably <b>going to get much bigger</b>.</p><p>Whether the cameras become <b>the next big thing</b> or disappear in six months, nostalgia clearly isn’t <b>on its way out</b> yet.</p></div></div>`)+
+qsection('Read between the lines',
+radio('rd1','Why does the writer think brands are taking the trend seriously?',['Camera companies have stopped making smartphones.','Influencers asked brands to sponsor them.','Companies are already planning campaigns using the aesthetic.','Almost everyone has bought a camera.'],2)+
+radio('rd2','Why might younger users like the cameras?',['The photos can feel less polished and controlled.','The cameras are always cheaper than phones.','They make every picture look professional.','They are easier to edit than smartphone photos.'],0)+
+radio('rd3','Why is “are launching campaigns next month” Present Continuous?',['It describes a habit.','It is a prediction with no evidence.','It describes something happening right now.','It presents an organised future arrangement.'],3))+
+section('Discuss',`<div class="discussion-box"><p>Do imperfect or older-looking photos sometimes feel more authentic than perfect smartphone photos?</p><p>Which side do you agree with: short-term nostalgia or something that is <b>here to stay</b>?</p><p>Have you ever <b>got into</b> an older trend only after it made a comeback?</p></div>`),'Reading');
+
+add('Eclata Trend Meeting','Work simulation',6,
+section('Five trend pitches',prompt('For each trend, choose: USE NOW · WATCH · TOO LATE · NOT FOR ECLATA. Then give one prediction, one piece of evidence and one risk.')+`
+<div class="forecast-grid">
+ <div class="forecast-card"><h3>01 · 2014 Tumblr revival</h3><p>Dark styling, wired headphones, flash photos, older music.</p><div class="signal"><span>saves +140%</span><span>celebrity styling</span><span>5 weeks growth</span></div></div>
+ <div class="forecast-card"><h3>02 · AI beauty campaigns</h3><p>Hyper-perfect visuals created partly or fully with generative AI.</p><div class="signal"><span>huge engagement</span><span>negative comments rising</span><span>brands testing</span></div></div>
+ <div class="forecast-card"><h3>03 · “No-content” feeds</h3><p>Very low posting frequency, minimal captions, strong visual identity.</p><div class="signal"><span>few brands trying</span><span>strong saves</span><span>low reach</span></div></div>
+ <div class="forecast-card"><h3>04 · Celebrity perfume revival</h3><p>Big personalities return to fragrance launches with nostalgic branding.</p><div class="signal"><span>2 major launches soon</span><span>Gen Z nostalgia</span><span>crowded market</span></div></div>
+ <div class="forecast-card"><h3>05 · Old-camera photography</h3><p>Compact cameras, direct flash, less polished social content.</p><div class="signal"><span>steady growth</span><span>fashion creators adopting</span><span>resale prices rising</span></div></div>
+ <div class="forecast-card"><h3>06 · Hyper-short edits</h3><p>Fast, chaotic videos designed to communicate an idea in seconds.</p><div class="signal"><span>retention high</span><span>easy to copy</span><span>audience fatigue risk</span></div></div>
+</div>`)+
+section('Your decision',
+radio('ecm1','Which trend would you test first?',['2014 Tumblr revival','AI beauty campaigns','Old-camera photography','Hyper-short edits'],null)+
+radio('ecm2','Which one has the biggest risk of falling off quickly?',['Celebrity perfume revival','No-content feeds','Hyper-short edits','Old-camera photography'],null)+
+radio('ecm3','Which one could be here to stay beyond one season?',['AI beauty campaigns','2014 Tumblr revival','Old-camera photography','Celebrity perfume revival'],null)+
+open('meeting-notes','Your strongest recommendation','I would use / watch / avoid ... because...\nEvidence: ...\nRisk: ...',3)+
+`<div class="soft"><b>Use naturally</b><p>will · going to · Present Continuous · blow up · make a comeback · here to stay · one expression from an earlier lesson</p></div>`),'Speaking');
+
+add('The Prediction Board','Final speaking',5,
+section('Make five predictions',`<div class="prediction-board">
+ <div class="soft"><span class="chip">FASHION</span><p>What will blow up? What is on its way out?</p>${open('pb1','','Your prediction...',1)}</div>
+ <div class="soft"><span class="chip">BEAUTY</span><p>What is going to change next?</p>${open('pb2','','Your prediction...',1)}</div>
+ <div class="soft"><span class="chip">SOCIAL MEDIA</span><p>What is here to stay?</p>${open('pb3','','Your prediction...',1)}</div>
+ <div class="soft"><span class="chip">ENTERTAINMENT</span><p>What will make a comeback?</p>${open('pb4','','Your prediction...',1)}</div>
+ <div class="soft"><span class="chip">WILDCARD</span><p>One prediction nobody expects.</p>${open('pb5','','Your prediction...',1)}</div>
+ <div class="soft"><span class="chip">BOLD PREDICTION</span><p><b>By this time next year, everyone will...</b></p>${open('pb6','','Finish the sentence...',1)}</div>
+</div>`)+
+section('Defend two',`<div class="question-stack"><p>What evidence do you have?</p><p>Have people <b>already tried</b> this before?</p><p>What could stop it from taking off?</p><p>Would you actually use it for work?</p><p>What were you seeing online when you first noticed it?</p></div><div class="soft"><b>Language check</b><p>Use all three future forms naturally, 3 trend expressions, and at least 2 older expressions without forcing them.</p></div>`),'Final speaking');
+
+// ───────────────────────────────── ENGINE ─────────────────────────────────
+function idsInCurrentPage(){const box=document.getElementById('content');return [...new Set([...box.querySelectorAll('[data-quiz]')].map(e=>e.dataset.quiz))].filter(x=>keys[x]?.correct!==null&&keys[x]?.correct!==undefined)}
+function evaluate(id){const q=keys[id];if(!q||q.correct===null||q.correct===undefined)return null;const a=state.answers[id];if(a===undefined||a==='')return null;return q.type==='gap' ? (Array.isArray(q.correct)?q.correct:[q.correct]).some(v=>norm(a)===norm(v)) : String(a)===String(q.correct)}
+function paint(){
+ const root=document.getElementById('content');
+ for(const id of idsInCurrentPage()){
+  const q=keys[id],correct=evaluate(id),marked=!!state.checked[id];
+  const wrapper=root.querySelector(`[data-quiz="${id}"]`),feedback=root.querySelector(`[data-feedback="${id}"]`);
+  if(!wrapper)continue;
+  wrapper.querySelectorAll('.answer-option').forEach((option,i)=>{
+   option.classList.toggle('is-right',marked&&i===q.correct&&correct!==null);
+   option.classList.toggle('is-wrong',marked&&option.querySelector('input')?.checked&&i!==q.correct);
+  });
+  if(wrapper.matches('select,input')){
+   wrapper.classList.toggle('is-right',marked&&correct===true);
+   wrapper.classList.toggle('is-wrong',marked&&correct===false);
+  }else{
+   const field=wrapper.querySelector('input[type=text]');
+   if(field){field.classList.toggle('is-right',marked&&correct===true);field.classList.toggle('is-wrong',marked&&correct===false)}
+  }
+  if(feedback){
+   feedback.className='feedback';
+   feedback.textContent='';
+   if(marked&&correct!==null){feedback.classList.add(correct?'good':'bad');feedback.textContent=correct?'✓ Correct!':'Try again.'}
+  }
+ }
+}
+function checkPage(){const ids=idsInCurrentPage();let attempted=0,correct=0;for(const id of ids){const result=evaluate(id);if(result!==null){attempted++;state.checked[id]=true;if(result)correct++}}save();paint();const node=document.querySelector('[data-page-result]');if(node)node.textContent=`${correct} correct out of ${attempted} answered · ${ids.length} questions`}
+function renderNav(){const nav=document.getElementById('nav');nav.innerHTML=pages.map((p,i)=>`<button type="button" data-page="${i}" class="nav-link ${i===page?'active':''} ${state.visited[i]?'done':''}"><span class="nav-no">${String(i+1).padStart(2,'0')}</span><span class="nav-title">${esc(p.title)}</span></button>`).join('');nav.querySelector('.active')?.scrollIntoView({block:'nearest'});}
+function render(){page=Math.min(Math.max(page,0),pages.length-1);state.page=page;state.visited[page]=1;save();const p=pages[page];document.getElementById('pageIntro').innerHTML=`<h1 class="page-title">${esc(p.title)}</h1>`;document.getElementById('content').innerHTML=`<div class="surface">${p.html}</div>`;document.getElementById('counter').textContent=`${page+1} / ${pages.length}`;document.getElementById('prev').disabled=page===0;document.getElementById('next').textContent=page===pages.length-1?(state.finished?'Completed ✓':'Finish lesson ✓'):'Next →';renderNav();paint();if(document.getElementById('tierEditor'))renderTier();window.scrollTo({top:0,behavior:'instant'})}
+function navigate(n){page=Math.max(0,Math.min(n,pages.length-1));render();document.getElementById('rail').classList.remove('open')}
+const tierColors={S:'#dfadae',A:'#edd2a1',B:'#d6e1ae',C:'#b4cadd',F:'#d3bdd6'};
+function renderTier(){const root=document.getElementById('tierEditor');if(!root)return;root.innerHTML=['S','A','B','C','F'].map(t=>`<div class="tier-row"><div class="tier-label" style="background:${tierColors[t]}">${t}<small>${{S:'ICONIC',A:'LOVE IT',B:'SOLID',C:'MID',F:'NOPE'}[t]}</small></div><div class="tier-content">${state.tierItems.map((x,i)=>x.tier===t?`<span class="rank-chip">${esc(x.name)} <select aria-label="Move ${esc(x.name)}" data-tier-move="${i}" style="border:0;background:transparent;color:#7a667b;font-size:12px"><option value="">Move</option>${['S','A','B','C','F'].filter(y=>y!==t).map(y=>`<option value="${y}">${y}</option>`).join('')}</select><button data-tier-delete="${i}" type="button" aria-label="Remove ${esc(x.name)}">×</button></span>`:'').join('')||'<span class="micro">Add something here...</span>'}</div></div>`).join('')}
+document.addEventListener('input',e=>{if(e.target.dataset.input){state.answers[e.target.dataset.input]=e.target.value;state.checked[e.target.dataset.input]=false;save()} });
+document.addEventListener('change',e=>{if(e.target.dataset.radio){state.answers[e.target.dataset.radio]=e.target.value;state.checked[e.target.dataset.radio]=false;save();paint()}if(e.target.dataset.choice){state.answers[e.target.dataset.choice]=e.target.value;state.checked[e.target.dataset.choice]=false;save();paint()}if(e.target.dataset.reflect){state.answers['reflect-'+e.target.dataset.reflect]=e.target.checked;save()}if(e.target.dataset.tierMove){const idx=+e.target.dataset.tierMove;if(e.target.value){state.tierItems[idx].tier=e.target.value;save();renderTier()}}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-page]');if(p){navigate(+p.dataset.page);return}if(e.target.closest('[data-checkpage]')){checkPage();return}const del=e.target.closest('[data-tier-delete]');if(del){state.tierItems.splice(+del.dataset.tierDelete,1);save();renderTier();return}if(e.target.closest('#addTierItem')){const el=document.getElementById('rankNew'),name=el?.value.trim(),tier=document.getElementById('rankTier')?.value;if(name&&state.tierItems.length<30){state.tierItems.push({name,tier});el.value='';save();renderTier()}return}});
+document.getElementById('prev').onclick=()=>navigate(page-1);document.getElementById('next').onclick=()=>{if(page===pages.length-1){state.finished=true;save();render();return}navigate(page+1)};document.getElementById('menu').onclick=()=>document.getElementById('rail').classList.toggle('open');document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('rail').classList.remove('open')}if(e.key==='Enter'&&e.target.id==='rankNew')document.getElementById('addTierItem')?.click()});
+render();
+</script>
+</body></html>
